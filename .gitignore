@@ -1,0 +1,11 @@
+# Local application configuration (may contain secrets)
+E_Commerce.Web/Web.config
+
+# Build output
+[Bb]in/
+[Oo]bj/
+
+# Visual Studio cache/options
+.vs/
+*.suo
+*.user
