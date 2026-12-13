@@ -1,0 +1,21 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Run E_Commerce.Web (IIS Express - Edge)",
+      "type": "msedge",
+      "request": "launch",
+      "url": "http://localhost:55218",
+      "webRoot": "${workspaceFolder}/E_Commerce.Web",
+      "preLaunchTask": "run-iisexpress"
+    },
+    {
+      "name": "Run E_Commerce.Web (IIS Express - Chrome)",
+      "type": "chrome",
+      "request": "launch",
+      "url": "http://localhost:55218",
+      "webRoot": "${workspaceFolder}/E_Commerce.Web",
+      "preLaunchTask": "run-iisexpress"
+    }
+  ]
+}

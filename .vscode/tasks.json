@@ -1,0 +1,94 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "build",
+      "type": "process",
+      "command": "C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\MSBuild\\Current\\Bin\\MSBuild.exe",
+      "args": [
+        "${workspaceFolder}\\Website_E_Commerce.sln",
+        "/p:Configuration=Debug",
+        "/p:Platform=Any CPU",
+        "/p:VSToolsPath=C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\MSBuild\\Microsoft\\VisualStudio\\v18.0",
+        "/p:UseSharedCompilation=false",
+        "/nr:false",
+        "/v:minimal"
+      ],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": "$msCompile",
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared"
+      }
+    },
+    {
+      "label": "run-iisexpress",
+      "type": "process",
+      "command": "C:\\Program Files\\IIS Express\\iisexpress.exe",
+      "args": [
+        "/path:${workspaceFolder}\\E_Commerce.Web",
+        "/port:55218",
+        "/clr:v4.0",
+        "/systray:false"
+      ],
+      "dependsOrder": "sequence",
+      "dependsOn": [
+        "stop-iisexpress",
+        "build"
+      ],
+      "isBackground": true,
+      "problemMatcher": {
+        "pattern": {
+          "regexp": "^.*$",
+          "file": 1,
+          "location": 2,
+          "message": 3
+        },
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": "^Starting IIS Express.*|^Successfully registered URL.*|^Registration completed.*",
+          "endsPattern": "^IIS Express is running\\.$"
+        }
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated"
+      }
+    },
+    {
+      "label": "stop-iisexpress",
+      "type": "shell",
+      "command": "Stop-Process -Name iisexpress -Force -ErrorAction SilentlyContinue",
+      "problemMatcher": []
+    },
+    {
+      "label": "start-cloudflare-tunnel",
+      "type": "process",
+      "command": "C:\\Users\\td863\\AppData\\Local\\Programs\\cloudflared\\cloudflared.exe",
+      "args": [
+        "tunnel",
+        "--url",
+        "http://localhost:55218",
+        "--http-host-header",
+        "localhost:55218",
+        "--protocol",
+        "http2"
+      ],
+      "isBackground": true,
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated"
+      }
+    },
+    {
+      "label": "stop-cloudflare-tunnel",
+      "type": "shell",
+      "command": "Stop-Process -Name cloudflared -Force -ErrorAction SilentlyContinue",
+      "problemMatcher": []
+    }
+  ]
+}

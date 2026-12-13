@@ -1,0 +1,183 @@
+@{
+    ViewBag.Title = "Thông tin cá nhân";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+    var user = ViewBag.User as E_Commerce.Dto.UserDto;
+}
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h4 class="card-title mb-0">
+                        <i class="bi bi-person-circle me-2"></i>Thông tin cá nhân
+                    </h4>
+                </div>
+                <div class="card-body">
+                    @if (user != null)
+                    {
+                        <div class="row">
+                            <div class="col-md-8">
+                                <div class="profile-info">
+                                    <div class="info-section mb-4">
+                                        <h5 class="section-title mb-3">
+                                            <i class="bi bi-info-circle me-2"></i>Thông tin cơ bản
+                                        </h5>
+                                        <div class="info-item mb-3">
+                                            <label class="info-label">Họ và tên:</label>
+                                            <div class="info-value">
+                                                <strong>@(user.FullName ?? "Chưa cập nhật")</strong>
+                                            </div>
+                                        </div>
+                                        <div class="info-item mb-3">
+                                            <label class="info-label">Email:</label>
+                                            <div class="info-value">
+                                                @user.Email
+                                            </div>
+                                        </div>
+                                        <div class="info-item mb-3">
+                                            <label class="info-label">Số điện thoại:</label>
+                                            <div class="info-value">
+                                                @(user.Phone ?? "Chưa cập nhật")
+                                            </div>
+                                        </div>
+                                        <div class="info-item mb-3">
+                                            <label class="info-label">Địa chỉ:</label>
+                                            <div class="info-value">
+                                                @(user.Address ?? "Chưa cập nhật")
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="info-section mb-4">
+                                        <h5 class="section-title mb-3">
+                                            <i class="bi bi-shield-check me-2"></i>Quyền truy cập
+                                        </h5>
+                                        <div class="info-item mb-3">
+                                            <label class="info-label">Vai trò:</label>
+                                            <div class="info-value">
+                                                @if (user.Roles != null && user.Roles.Any())
+                                                {
+                                                    foreach (var role in user.Roles)
+                                                    {
+                                                        <span class="badge bg-primary me-1">@role</span>
+                                                    }
+                                                }
+                                                else
+                                                {
+                                                    <span class="text-muted">Chưa có vai trò</span>
+                                                }
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="info-section mb-4">
+                                        <h5 class="section-title mb-3">
+                                            <i class="bi bi-clock-history me-2"></i>Thông tin tài khoản
+                                        </h5>
+                                        <div class="info-item mb-3">
+                                            <label class="info-label">Ngày tạo:</label>
+                                            <div class="info-value">
+                                                @user.CreatedDate.ToString("dd/MM/yyyy HH:mm")
+                                            </div>
+                                        </div>
+                                        @if (user.UpdatedDate.HasValue)
+                                        {
+                                            <div class="info-item mb-3">
+                                                <label class="info-label">Cập nhật lần cuối:</label>
+                                                <div class="info-value">
+                                                    @user.UpdatedDate.Value.ToString("dd/MM/yyyy HH:mm")
+                                                </div>
+                                            </div>
+                                        }
+                                        <div class="info-item mb-3">
+                                            <label class="info-label">Trạng thái:</label>
+                                            <div class="info-value">
+                                                @if (user.IsActive)
+                                                {
+                                                    <span class="badge bg-success">Đang hoạt động</span>
+                                                }
+                                                else
+                                                {
+                                                    <span class="badge bg-danger">Đã khóa</span>
+                                                }
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="profile-actions">
+                                    <div class="card border-secondary">
+                                        <div class="card-header bg-light">
+                                            <h6 class="mb-0">
+                                                <i class="bi bi-gear me-2"></i>Thao tác
+                                            </h6>
+                                        </div>
+                                        <div class="card-body">
+                                            <div class="d-grid gap-2">
+                                                <a href="@Url.Action("ChangePassword", "Account", new { area = "Admin" })" class="btn btn-outline-primary">
+                                                    <i class="bi bi-key me-2"></i>Đổi mật khẩu
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="alert alert-warning">
+                            <i class="bi bi-exclamation-triangle me-2"></i>Không tìm thấy thông tin tài khoản.
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .profile-info .section-title {
+        color: #333;
+        font-weight: 600;
+        border-bottom: 2px solid #e9ecef;
+        padding-bottom: 10px;
+    }
+
+    .profile-info .info-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    .profile-info .info-label {
+        min-width: 150px;
+        font-weight: 600;
+        color: #6c757d;
+        margin-bottom: 0;
+    }
+
+    .profile-info .info-value {
+        flex: 1;
+        color: #212529;
+    }
+
+    .profile-actions .card {
+        position: sticky;
+        top: 20px;
+    }
+
+    @@media (max-width: 768px) {
+        .profile-info .info-item {
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .profile-info .info-label {
+            min-width: auto;
+        }
+    }
+</style>
+

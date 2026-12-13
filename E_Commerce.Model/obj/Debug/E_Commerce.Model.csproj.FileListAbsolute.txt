@@ -1,0 +1,12 @@
+D:\Project\LTWEB\Website_E_Commerce\E_Commerce.Model\bin\Debug\E_Commerce.Model.dll
+D:\Project\LTWEB\Website_E_Commerce\E_Commerce.Model\bin\Debug\E_Commerce.Model.pdb
+D:\Project\LTWEB\Website_E_Commerce\E_Commerce.Model\obj\Debug\E_Commerce.Model.csproj.AssemblyReference.cache
+D:\Project\LTWEB\Website_E_Commerce\E_Commerce.Model\obj\Debug\E_Commerce.Model.csproj.CoreCompileInputs.cache
+D:\Project\LTWEB\Website_E_Commerce\E_Commerce.Model\obj\Debug\E_Commerce.Model.dll
+D:\Project\LTWEB\Website_E_Commerce\E_Commerce.Model\obj\Debug\E_Commerce.Model.pdb
+D:\Project\Website_E_Commerce\E_Commerce.Model\bin\Debug\E_Commerce.Model.dll
+D:\Project\Website_E_Commerce\E_Commerce.Model\bin\Debug\E_Commerce.Model.pdb
+D:\Project\Website_E_Commerce\E_Commerce.Model\obj\Debug\E_Commerce.Model.csproj.AssemblyReference.cache
+D:\Project\Website_E_Commerce\E_Commerce.Model\obj\Debug\E_Commerce.Model.csproj.CoreCompileInputs.cache
+D:\Project\Website_E_Commerce\E_Commerce.Model\obj\Debug\E_Commerce.Model.dll
+D:\Project\Website_E_Commerce\E_Commerce.Model\obj\Debug\E_Commerce.Model.pdb

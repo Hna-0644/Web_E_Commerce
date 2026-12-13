@@ -1,0 +1,41 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\Project\\LTWEB\\Website_E_Commerce\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{5F926ABB-DE95-465C-A79A-4BB2972AF10F}|E_Commerce.Common\\E_Commerce.Common.csproj|d:\\project\\ltweb\\website_e_commerce\\e_commerce.common\\helpers\\cloudinaryhelper.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5F926ABB-DE95-465C-A79A-4BB2972AF10F}|E_Commerce.Common\\E_Commerce.Common.csproj|solutionrelative:e_commerce.common\\helpers\\cloudinaryhelper.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 1,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{aa2115a1-9712-457b-9047-dbb71ca2cdd2}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "CloudinaryHelper.cs",
+              "DocumentMoniker": "D:\\Project\\LTWEB\\Website_E_Commerce\\E_Commerce.Common\\Helpers\\CloudinaryHelper.cs",
+              "RelativeDocumentMoniker": "E_Commerce.Common\\Helpers\\CloudinaryHelper.cs",
+              "ToolTip": "D:\\Project\\LTWEB\\Website_E_Commerce\\E_Commerce.Common\\Helpers\\CloudinaryHelper.cs",
+              "RelativeToolTip": "E_Commerce.Common\\Helpers\\CloudinaryHelper.cs",
+              "ViewState": "AgIAABkAAAAAAAAAAAAQwBYAAAArAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-14T03:18:17.11Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
